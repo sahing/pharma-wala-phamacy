@@ -44,133 +44,370 @@
     </script>
   </head>
   <body data-page="clinic" class="theme-clinic">
-    <div id="site-header-root"></div>
+    <div id="site-header-root">
+      <div class="announcement-bar">
+        <div class="container announcement-inner">
+          <div class="announcement-text">            
+            <span class="announcement-sep" aria-hidden="true">|</span>
+            <span>Mon–Sat: 9:00 AM – 8:30 PM · Sun: 9:30 AM – 2:00 PM</span>
+          </div>
+          <div class="announcement-links">            
+            <a href="index.html">Pharmawala Pharmacy</a>
+          </div>
+        </div>
+      </div>
+      <header class="site-header" role="banner">
+        <div class="container header-main header-main--single">
+          <a class="brand-link" href="clinic.html">
+            <span class="brand-mark brand-mark--logo"><img src="images/pharmawala-logo.jpg" alt="PharmaWala Pharmacy logo" /></span>
+            <span class="brand-text">
+              <span class="brand-name">Pharmawala Polyclinic</span>
+              <span class="brand-sub">Baruipur · Kolkata-700144</span>
+            </span>
+          </a>
+          <nav class="nav-inline" aria-label="Primary navigation">
+            <ul class="nav-list nav-list--inline">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="shop.html">Catalogue</a></li>
+              <!-- <li class="nav-item"><a class="nav-link" href="prescription.html">Upload Rx</a></li> -->
+              <li class="nav-item"><a class="nav-link nav-link-clinic is-active" href="clinic.html">Polyclinic <span class="sister-tag">Clinic</span></a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a class="header-phone" href="tel:+918282082425" aria-label="Call Pharmawala Polyclinic at 8282082425">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span class="tabular-nums">8282082425</span>
+            </a>
+            <a class="header-wa-cta" href="https://wa.me/918282082425" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Order</span>
+            </a>
+            <button type="button" class="mobile-menu-btn" id="open-mobile-drawer" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+      <aside class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+        <div class="mobile-drawer-header">
+          <div class="mobile-drawer-brand">
+            <span class="brand-mark brand-mark--logo" style="width:38px;height:38px;"><img src="images/pharmawala-logo.jpg" alt="PharmaWala Pharmacy logo" /></span>
+            <div class="mobile-drawer-brand-text">
+              <span class="brand-name">Pharmawala Polyclinic</span>
+              <span class="mobile-drawer-status">Mon–Sat 9 AM – 8:30 PM</span>
+            </div>
+          </div>
+          <button type="button" class="mobile-drawer-close" id="close-mobile-drawer" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile links">
+          <a href="index.html"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></span></a>
+          <a href="shop.html"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg><span>Medicine</span></span></a>
+          <a href="prescription.html"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload Prescription</span></span></a>
+          <a href="clinic.html#clinic-services"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.4a2 2 0 0 1-.4 1.2L5.2 15.8A3 3 0 0 0 7.6 20.5h8.8a3 3 0 0 0 2.4-4.7l-4.4-6.2A2 2 0 0 1 14 8.4V3"/><path d="M7.5 15h9"/></svg><span>Book Blood Test &amp; ECG</span></span></a>
+          <a href="clinic.html#top-specialities"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg><span>Consult a Doctor</span></span></a>
+          <a href="clinic.html" class="mobile-nav-clinic is-active"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg><span>Pharmawala Polyclinic</span></span><span class="sister-tag">Clinic</span></a>
+          <a href="about.html"><span class="mobile-nav-link-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>About Us</span></span></a>
+        </nav>
+        <div class="mobile-drawer-section">
+          <div class="mobile-drawer-section-title">Popular Departments</div>
+          <div class="mobile-cat-chips">
+            <a class="mobile-cat-chip" href="shop.html?category=Medicines">Medicines</a>
+            <a class="mobile-cat-chip" href="shop.html?category=Diabetes%20Care">Diabetes Care</a>
+            <a class="mobile-cat-chip" href="shop.html?category=Vitamins%20%26%20Nutrition">Vitamins</a>
+            <a class="mobile-cat-chip" href="shop.html?category=Healthcare%20Devices">Health Devices</a>
+          </div>
+        </div>
+        <div class="mobile-drawer-footer">
+          <div class="mobile-drawer-cta-row">
+            <a class="btn btn-whatsapp" href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Polyclinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-secondary" href="tel:+918282082425">Call Clinic</a>
+          </div>
+          <div><strong>Clinic:</strong> Mon–Sat: 9:00 AM – 8:30 PM · Sun: 9:30 AM – 2:00 PM</div>
+          <div>Uttar Khodarbazar, Baruipur-Kalyanpur Road, Baruipur, Kolkata-700144</div>
+        </div>
+      </aside>
+
+      <nav class="mobile-bottom-bar" aria-label="Quick mobile navigation">
+        <a class="mobile-bottom-item" href="index.html"><span class="mobile-bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Home</span></a>
+        <a class="mobile-bottom-item" href="shop.html"><span class="mobile-bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span><span>Medicines</span></a>
+        <!-- <a class="mobile-bottom-item" href="prescription.html"><span class="mobile-bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span><span>Upload Rx</span></a> -->
+        <a class="mobile-bottom-item mobile-bottom-item--clinic is-active" href="clinic.html"><span class="mobile-bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span><span>Consult Doc</span></a>
+        <a class="mobile-bottom-item mobile-bottom-item--whatsapp" href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Polyclinic%2C%20I%20would%20like%20to%20book%20a%20doctor%20appointment." target="_blank" rel="noopener noreferrer"><span class="mobile-bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>WhatsApp</span></a>
+      </nav>
+      <script>
+        (function () {
+          var openBtn = document.getElementById('open-mobile-drawer');
+          var closeBtn = document.getElementById('close-mobile-drawer');
+          var drawer = document.getElementById('mobile-nav-drawer');
+          var backdrop = document.getElementById('mobile-drawer-backdrop');
+          if (!openBtn || !drawer || !backdrop) return;
+          function setDrawer(open) {
+            drawer.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+            document.body.classList.toggle('is-drawer-open', open);
+            drawer.setAttribute('aria-hidden', String(!open));
+            openBtn.setAttribute('aria-expanded', String(open));
+            if (open && closeBtn) closeBtn.focus();
+          }
+          openBtn.addEventListener('click', function () { setDrawer(true); });
+          if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+          backdrop.addEventListener('click', function () { setDrawer(false); });
+          Array.prototype.slice.call(drawer.querySelectorAll('a')).forEach(function (a) {
+            a.addEventListener('click', function () { setDrawer(false); });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false);
+          });
+        })();
+      </script>
+    </div>
 
     <main id="main-content">
-      <section class="clinic-hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <div class="hero-location" style="color: var(--color-clinic);">Sister Vertical of Pharmawala Pharmacy · Baruipur</div>
-            <h1 class="hero-title">Quality outpatient care right in your neighbourhood</h1>
-            <p class="hero-subtitle">
-              Pharmawala Polyclinic brings attentive physician consultations, routine blood diagnostics, and chronic care monitoring to Uttar Khodarbazar, Baruipur—with instant access to genuine prescribed medicines next door.
-            </p>
-            <div class="hero-ctas">
-              <a class="btn btn-clinic btn-lg" data-config-tel href="tel:+918282082425">Book Appointment: 8282082425</a>
-              <a class="btn btn-secondary btn-lg" href="mailto:pharmawalapolyclinic@gmail.com?subject=Appointment%20Request%20-%20Pharmawala%20Polyclinic">Email Polyclinic</a>
-            </div>
-            <div class="hero-meta-line">
-              <span>Mon–Sat: 9:00 AM – 8:30 PM</span>
-              <span aria-hidden="true">·</span>
-              <span>Sun: 9:30 AM – 2:00 PM</span>
-              <span aria-hidden="true">·</span>
-              <span>Walk-ins &amp; Prior Appointments</span>
-            </div>
-          </div>
-
-          <div class="hero-media" style="border-color: var(--color-clinic-border);">
-            <img
-              src="images/polyclinic-care.jpg"
-              alt="Doctor consultation room at Pharmawala Polyclinic in Baruipur"
-              referrerpolicy="no-referrer"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
+      <!-- Mobile App Hub (Switcher + 3 Quick Action Cards) -->
+      <section class="mobile-app-hub" aria-label="Quick pharmacy and polyclinic services">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <div class="section-kicker">Clinical Services</div>
-              <h2 class="section-title">How Our Polyclinic Supports Your Family</h2>
-              <p class="section-subtitle">Everyday physician consultations, chronic care follow-ups, and diagnostics under one roof in Baruipur.</p>
-            </div>
+          <div class="mobile-mode-switcher" role="navigation" aria-label="Switch between Pharmacy and Polyclinic">
+            <a class="mobile-mode-tab" href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><rect x="6" y="6" width="12" height="15" rx="2"/><path d="M12 10v6M9 13h6"/></svg>
+              <span>Pharmacy</span>
+            </a>
+            <a class="mobile-mode-tab is-active" href="clinic.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              <span>Polyclinic</span>
+            </a>
           </div>
-          <div class="service-grid">
-            <article class="service-card">
-              <h3>General Physician (OPD)</h3>
-              <p>Comprehensive consultations for fever, seasonal infections, respiratory complaints, gastric issues, and preventive health check-ups.</p>
-            </article>
-            <article class="service-card">
-              <h3>Diabetes &amp; Hypertension Clinic</h3>
-              <p>Structured blood sugar and blood pressure monitoring, HbA1c review, medication titration, and diet guidance for chronic care patients.</p>
-            </article>
-            <article class="service-card">
-              <h3>Pathology &amp; Blood Sample Collection</h3>
-              <p>Convenient morning fasting blood draws, thyroid panels, lipid profiles, and routine diagnostic tests with reliable turnaround.</p>
-            </article>
-            <article class="service-card">
-              <h3>ECG, Vitals &amp; Nebulization</h3>
-              <p>On-site blood pressure monitoring, random blood sugar testing, SpO2 checks, nebulization therapy, and resting ECG support.</p>
-            </article>
-            <article class="service-card">
-              <h3>Minor Dressing &amp; Procedures</h3>
-              <p>Hygienic wound cleaning, sterile dressing changes, suture care, and doctor-prescribed intramuscular/IV injections.</p>
-            </article>
-            <article class="service-card">
-              <h3>Seamless Pharmacy Dispensing</h3>
-              <p>Walk straight to our connected Pharmawala Pharmacy counter to collect verified medicines without visiting multiple stores.</p>
-            </article>
+          <div class="mobile-quick-cards">
+            <a class="mobile-quick-card" href="prescription.html">
+              <span class="mobile-quick-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </span>
+              <span class="mobile-quick-label">Order Medicine via Prescription</span>
+            </a>
+            <a class="mobile-quick-card" href="#clinic-appointment-form">
+              <span class="mobile-quick-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.4a2 2 0 0 1-.4 1.2L5.2 15.8A3 3 0 0 0 7.6 20.5h8.8a3 3 0 0 0 2.4-4.7l-4.4-6.2A2 2 0 0 1 14 8.4V3"/><path d="M7.5 15h9"/></svg>
+              </span>
+              <span class="mobile-quick-label">Book Blood Test &amp; ECG</span>
+            </a>
+            <a class="mobile-quick-card" href="tel:+918282082425">
+              <span class="mobile-quick-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+              </span>
+              <span class="mobile-quick-label">Book your Doctor</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="section section-subtle">
-        <div class="container contact-grid">
-          <form class="form-card" id="clinic-appointment-form" novalidate>
-            <h2 style="font-size: 22px; margin-bottom: 6px;">Request a Doctor Appointment</h2>
-            <p style="font-size: 15px; color: var(--ink-secondary); margin-bottom: 20px;">
-              Share your preferred time and health concern. Our clinic reception will confirm the doctor's slot via WhatsApp or phone.
-            </p>
-            <div class="form-grid">
-              <div class="form-field">
-                <label class="form-label" for="cl-name">Patient Name *</label>
-                <input id="cl-name" name="name" type="text" class="form-input" required placeholder="Full name" />
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="cl-phone">Mobile Number *</label>
-                <input id="cl-phone" name="phone" type="tel" inputmode="numeric" class="form-input" required placeholder="10-digit mobile number" />
-              </div>
-              <div class="form-field form-field--full">
-                <label class="form-label" for="cl-msg">Department / Preferred Slot *</label>
-                <textarea id="cl-msg" name="message" class="form-textarea" required placeholder="e.g. General Physician consultation tomorrow evening around 6 PM"></textarea>
-              </div>
-            </div>
-            <p class="field-error" data-form-error role="alert" style="margin-top: 8px;"></p>
-            <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-clinic btn-lg">Prepare Appointment Request</button>
-              <a class="btn btn-secondary btn-lg" href="index.html">Back to Pharmacy Store</a>
-            </div>
-            <div id="clinic-appointment-form-result" hidden></div>
-          </form>
-
-          <div style="display: grid; gap: 18px;">
-            <div class="contact-card">
-              <h3 style="font-size: 18px; margin-bottom: 8px;">Clinic Location &amp; Reception</h3>
-              <p style="color: var(--ink-secondary); font-size: 15px; margin-bottom: 10px;">
-                Uttar Khodarbazar, Baruipur-Kalyanpur Road, Baruipur, Kolkata-700144
-              </p>
-              <div style="display: grid; gap: 6px; font-size: 15px;">
-                <div><strong>Appointment Desk:</strong> <a href="tel:+918282082425" style="color: var(--color-clinic); font-weight: 600;">8282082425</a></div>
-                <div><strong>Polyclinic Email:</strong> <a href="mailto:pharmawalapolyclinic@gmail.com" style="color: var(--color-clinic);">pharmawalapolyclinic@gmail.com</a></div>
-                <div><strong>Timings:</strong> Mon–Sat 9:00 AM – 8:30 PM · Sun 9:30 AM – 2:00 PM</div>
-              </div>
-            </div>
-            <iframe
-              class="map-frame"
-              title="Pharmawala Polyclinic Location Map in Baruipur"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              data-config-map
-              src="https://maps.google.com/maps?q=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            ></iframe>
+      <section class="specialities-section" id="top-specialities" aria-labelledby="top-specialities-heading">
+        <div class="specialities-banner">
+          <div class="container">
+            <h2 class="specialities-heading" id="top-specialities-heading">Top Specialities</h2>
           </div>
         </div>
-      </section>
+        <div class="specialities-body">
+          <div class="container">
+            <div class="specialities-grid">
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M32 54.5C32 54.5 10 40.6 10 24.4C10 17.2 15.6 11.5 22.6 11.5C26.9 11.5 30.3 13.8 32 16.9C33.7 13.8 37.1 11.5 41.4 11.5C48.4 11.5 54 17.2 54 24.4C54 40.6 32 54.5 32 54.5Z" fill="currentColor"/>
+                    <path d="M13 31.5H23L26.8 24.5L31.4 39L35.8 28.5L39.2 31.5H51" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Cardiology</h3>
+                <a class="speciality-find-btn" href="cardiology.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M22.5 14C17.2 14 14 18.6 14 24.2C14 30.6 17 34.8 18.8 41.5C20.2 46.7 21.3 51.5 24.1 51.5C26.7 51.5 27.6 46.8 28.7 42.1C29.5 38.8 30.6 37 32 37C33.4 37 34.5 38.8 35.3 42.1C36.4 46.8 37.3 51.5 39.9 51.5C42.7 51.5 43.8 46.7 45.2 41.5C47 34.8 50 30.6 50 24.2C50 18.6 46.8 14 41.5 14C37.9 14 35.4 16 32 16C28.6 16 26.1 14 22.5 14Z" fill="currentColor"/>
+                    <path d="M48 10L49.2 13.2L52.5 14.4L49.2 15.6L48 18.8L46.8 15.6L43.5 14.4L46.8 13.2L48 10Z" fill="currentColor"/>
+                    <path d="M16 40L16.9 42.1L19 43L16.9 43.9L16 46L15.1 43.9L13 43L15.1 42.1L16 40Z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Dentistry</h3>
+                <a class="speciality-find-btn" href="dentistry.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="34" cy="18" r="7.5" fill="currentColor"/>
+                    <path d="M19 48C19 37.5 25.7 30 34 30C42.3 30 49 37.5 49 48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="23" cy="40" r="8" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="23" cy="40" r="4.5" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="23" cy="40" r="1.8" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">ENT Specialist</h3>
+                <a class="speciality-find-btn" href="ent.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <rect x="14" y="13" width="26" height="36" rx="3.5" fill="currentColor"/>
+                    <rect x="22" y="9.5" width="10" height="6" rx="2" fill="currentColor" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <path d="M20 24H31M20 30H28M20 36H26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M40.5 29.5C35.8 29.5 32.5 33 32.5 38.2C32.5 44.5 36.2 50 40.5 50C42 50 43.2 49.4 44 49.4C44.8 49.4 46 50 47.5 50C51.8 50 55.5 44.5 55.5 38.2C55.5 33 52.2 29.5 47.5 29.5C45.8 29.5 44.7 30.2 44 30.2C43.3 30.2 42.2 29.5 40.5 29.5Z" fill="currentColor" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <path d="M44 29C44 25.5 46.2 23.2 49 23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">General Physician</h3>
+                <a class="speciality-find-btn" href="general-physician.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M22.5 14C19.5 14 17 16.5 17 19.5C17 21.8 18.4 23.8 20.5 24.6L38.2 42.3C39 44.4 41 45.8 43.3 45.8C46.3 45.8 48.8 43.3 48.8 40.3C48.8 38.2 47.5 36.3 45.6 35.4C46.8 34.4 47.5 32.8 47.5 31.1C47.5 28.1 45 25.6 42 25.6C39.8 25.6 37.9 27 37 29L27 19C26.2 16.1 24.5 14 22.5 14Z" fill="currentColor" transform="translate(-1 2)"/>
+                    <path d="M20 46L44 22" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="19" cy="43" r="4.5" fill="currentColor"/>
+                    <circle cx="23" cy="49" r="4.5" fill="currentColor"/>
+                    <circle cx="41" cy="17" r="4.5" fill="currentColor"/>
+                    <circle cx="47" cy="23" r="4.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Orthopedics</h3>
+                <a class="speciality-find-btn" href="orthopedics.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="24" r="10.5" fill="currentColor"/>
+                    <path d="M29 14C29 11.2 31.5 9.5 34.2 10.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="28.3" cy="23.5" r="1.4" fill="#FFFFFF"/>
+                    <circle cx="35.7" cy="23.5" r="1.4" fill="#FFFFFF"/>
+                    <path d="M28.5 28C29.7 29.5 34.3 29.5 35.5 28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M17 50C17 41.2 23.7 35.5 32 35.5C40.3 35.5 47 41.2 47 50H17Z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Pediatrics</h3>
+                <a class="speciality-find-btn" href="pediatrics.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="18.5" r="7" fill="currentColor"/>
+                    <path d="M20.5 51L25.5 29.5C26.3 26.8 28.9 25 32 25C35.1 25 37.7 26.8 38.5 29.5L43.5 51H20.5Z" fill="currentColor"/>
+                    <path d="M32 34C32 34 26.5 38.5 26.5 42C26.5 44.3 28.4 46 30.4 46C31.2 46 31.7 45.6 32 45C32.3 45.6 32.8 46 33.6 46C35.6 46 37.5 44.3 37.5 42C37.5 38.5 32 34 32 34Z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Gynecology</h3>
+                <a class="speciality-find-btn" href="gynecology.html">Find Doctors</a>
+              </article>
+
+              <article class="speciality-card">
+                <div class="speciality-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M32 12C32 12 17 28.4 17 39.2C17 47.4 23.7 54 32 54C40.3 54 47 47.4 47 39.2C47 28.4 32 12 32 12Z" fill="currentColor"/>
+                    <path d="M25.5 40.5C25.5 44.2 28.4 47 32 47" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M32 29V41M26 35H38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="speciality-title">Dermatology</h3>
+                <a class="speciality-find-btn" href="dermatology.html">Find Doctors</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>      
     </main>
 
-    <div id="site-footer-root"></div>
+    <div id="site-footer-root">
+      <footer class="site-footer" role="contentinfo">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <span class="brand-mark brand-mark--logo" style="width:38px;height:38px;"><img src="images/pharmawala-logo.jpg" alt="PharmaWala Pharmacy logo" /></span>
+                <span style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--ink-primary);">Pharmawala Pharmacy</span>
+              </div>
+              <p class="footer-brand-desc">
+                Your neighbourhood licensed pharmacy in Baruipur, Kolkata. 100% genuine medicines, honest pricing, and quick home delivery.
+              </p>
+              <div class="footer-meta-block">
+                <div><strong>Address:</strong> Uttar Khodarbazar, Baruipur-Kalyanpur Road, Baruipur, Kolkata-700144</div>
+                <div><strong>Phone / WhatsApp:</strong> <a href="tel:+918282082425" class="footer-phone-link">8282082425</a></div>
+                <div><strong>Pharmacy Email:</strong> <a href="mailto:pharmawalapharmacy@gmail.com">pharmawalapharmacy@gmail.com</a></div>
+                <div><strong>Timings:</strong> Open Daily: 8:00 AM – 10:30 PM</div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="footer-heading">Pharmacy Quick Links</h2>
+              <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Medicines &amp; Health Catalogue</a></li>
+                <li><a href="prescription.html">Upload Prescription</a></li>
+                <li><a href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Pharmacy%2C%20I%20would%20like%20to%20order%20medicines." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
+                <li><a href="about.html">About Pharmawala</a></li>
+                <li><a href="contact.html">Contact &amp; Directions</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="footer-heading">Pharmawala Polyclinic</h2>
+              <p class="footer-clinic-desc">
+                Our sister vertical offering General Physician consultations, basic diagnostics, and chronic care follow-ups in Baruipur.
+              </p>
+              <ul class="footer-links">
+                <li><a href="clinic.html" class="footer-clinic-link">Visit Pharmawala Polyclinic &rarr;</a></li>
+                <li><a href="tel:+918282082425">Book Appointment: 8282082425</a></li>
+                <li><a href="mailto:pharmawalapolyclinic@gmail.com?subject=Doctor%20Appointment%20Request">pharmawalapolyclinic@gmail.com</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="footer-heading">Policies &amp; Compliance</h2>
+              <ul class="footer-links">
+                <li><a href="policies/privacy.html">Privacy Policy</a></li>
+                <li><a href="policies/terms.html">Terms &amp; Conditions</a></li>
+                <li><a href="policies/returns.html">Return &amp; Refund Policy</a></li>
+                <li><a href="policies/delivery.html">Delivery Information</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144" target="_blank" rel="noopener noreferrer">View Store on Google Maps</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-showcase" style="margin-top: 20px;">
+            <div class="footer-logo-card">
+              <img src="images/pharmawala-logo.jpg" alt="PharmaWala Pharmacy logo" />
+            </div>
+            <div class="footer-showcase-label">Order &amp; Connect with Pharmawala</div>            
+            <div class="footer-showcase-label">Find us on</div>
+            <div class="footer-social-row">
+              <a class="footer-social-circle" href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Pharmacy%2C%20I%20would%20like%20to%20enquire%20about%20medicines." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </a>
+              <a class="footer-social-circle" href="tel:+918282082425" aria-label="Call Pharmawala Pharmacy at 8282082425">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+              <a class="footer-social-circle" href="mailto:pharmawalapharmacy@gmail.com" aria-label="Email pharmawalapharmacy@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </a>
+              <a class="footer-social-circle" href="https://www.google.com/maps/search/?api=1&query=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144" target="_blank" rel="noopener noreferrer" aria-label="View store location on Google Maps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!--  -->
+        </div>
+      </footer>
+    </div>
+    <script src="js/catalog-data.js"></script>
+    <script src="js/storefront.js"></script>
     <script type="module" src="js/app.js"></script>
   </body>
 </html>
