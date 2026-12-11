@@ -97,6 +97,9 @@ export function renderHeader(activePage = '') {
         ? 'images/pharmawala-logo-home.jpg'
         : 'images/pharmawala-logo.jpg'
   );
+  const clinicBrandUnitHtml = isClinic
+    ? `<span class="brand-unit-marquee"><span class="brand-unit-track"><span class="brand-unit-text">A Unit Of Pharmawala Medical Trust (PMT)</span></span></span>`
+    : '';
   const clinicHref = resolveHref(CONFIG.CLINIC_URL);
   const clinicTargetAttr = /^https?:/i.test(CONFIG.CLINIC_URL) ? ' target="_blank" rel="noopener noreferrer"' : '';
   const openNow = isStoreOpenNow();
@@ -129,6 +132,7 @@ export function renderHeader(activePage = '') {
           <span class="brand-text">
             <span class="brand-name">${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)}</span>
             <span class="brand-sub">Baruipur · Kolkata-700144</span>
+            ${clinicBrandUnitHtml}
           </span>
         </a>
 
@@ -207,6 +211,7 @@ export function renderHeader(activePage = '') {
           <div class="mobile-drawer-brand-text">
             <span class="brand-name">${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)}</span>
             <span class="mobile-drawer-status">${openNow ? 'Open Now · Until 10:30 PM' : 'Opens Daily 8:00 AM'}</span>
+            ${clinicBrandUnitHtml}
           </div>
         </div>
         <button type="button" class="mobile-drawer-close" id="close-mobile-drawer" aria-label="Close navigation menu">

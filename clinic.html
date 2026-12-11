@@ -63,6 +63,11 @@
             <span class="brand-text">
               <span class="brand-name">Pharmawala Polyclinic</span>
               <span class="brand-sub">Baruipur · Kolkata-700144</span>
+              <span class="brand-unit-marquee">
+                <span class="brand-unit-track">
+                  <span class="brand-unit-text">A Unit Of Pharmawala Medical Trust</span>
+                </span>
+              </span>
             </span>
           </a>
           <nav class="nav-inline" aria-label="Primary navigation">
@@ -99,6 +104,11 @@
             <div class="mobile-drawer-brand-text">
               <span class="brand-name">Pharmawala Polyclinic</span>
               <span class="mobile-drawer-status">Mon–Sat 9 AM – 8:30 PM</span>
+              <span class="brand-unit-marquee">
+                <span class="brand-unit-track">
+                  <span class="brand-unit-text">A Unit Of Pharmawala Medical Trust (PMT)</span>
+                </span>
+              </span>
             </div>
           </div>
           <button type="button" class="mobile-drawer-close" id="close-mobile-drawer" aria-label="Close navigation menu">
@@ -189,51 +199,50 @@
 
       <section class="clinic-quick-bar" id="clinic-quick-bar" aria-label="Book an appointment or call clinic">
         <div class="container">
-          <div class="clinic-action-row">
-            <a class="btn btn-clinic clinic-action-btn" href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Polyclinic%2C%20I%20would%20like%20to%20book%20a%20doctor%20appointment." target="_blank" rel="noopener noreferrer">
+          <div class="clinic-action-row clinic-action-row--stacked">
+            <a class="btn btn-clinic clinic-action-btn clinic-action-btn--full" href="https://wa.me/918282082425?text=Hello%20Pharmawala%20Polyclinic%2C%20I%20would%20like%20to%20book%20a%20doctor%20appointment." target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
               <span>Book An Appointment</span>
             </a>
-            <a class="btn clinic-call-btn clinic-action-btn" data-config-tel href="tel:+918282082425">
+            <a class="btn clinic-call-btn clinic-action-btn clinic-action-btn--half" data-config-tel href="tel:+918282082425" aria-label="Call Pharmawala Polyclinic at +91 8282082425">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>Call Now</span>
+              <span> <strong class="tabular-nums">+91 8282082425</strong></span>
             </a>
           </div>
         </div>
       </section>
 
       <section class="clinic-hero-banner" id="clinic-banner" aria-labelledby="clinic-banner-title">
-        <div class="container">
-           <div class="clinic-hero-media">
-              <img
-                src="images/clinic-hero-banner.jpg"
-                alt="Specialist physician at Pharmawala Polyclinic in Baruipur, Kolkata"
-                width="640"
-                height="540"
-              />
-            </div>
-          <div class="clinic-hero-grid">
-            <div class="clinic-hero-copy">
-              <span class="clinic-hero-badge">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                <span>Pharmawala Polyclinic · Baruipur, Kolkata</span>
-              </span>
-              <h1 class="clinic-hero-title" id="clinic-banner-title">
-                Specialist Doctor Consultations &amp; Diagnostics Under One Roof
-              </h1>
-              <p class="clinic-hero-desc">
-                Consult experienced General Physicians, Cardiologists, Pediatricians, Gynecologists, Orthopedists, ENT, Dental, and Skin specialists near Baruipur Station — complete with Blood Tests, ECG diagnostics, and genuine pharmacy care.
-              </p>
-              <div class="clinic-hero-meta" aria-label="Clinic highlights">
-                <span>Mon–Sat · 9:00 AM – 8:30 PM</span>
-                <span>OPD Slots &amp; Walk-In</span>
-                <span>Blood Test &amp; Digital ECG</span>
-              </div>
-              <div class="clinic-hero-actions">
-                <a class="btn btn-clinic btn-lg" href="#clinic-appointment-form" data-open-service-popup data-popup-service="Polyclinic Doctor Appointment">Book An Appointment</a>
-                <a class="btn btn-secondary btn-lg" href="doctors.html">View All Doctors</a>
-              </div>
-            </div>           
+        <div class="clinic-hero-stage">
+          <img
+            class="clinic-hero-bg-img"
+            src="images/clinic-doctor-patient-banner.jpg"
+            alt="Specialist doctor consulting warmly with patients at Pharmawala Polyclinic in Baruipur, Kolkata"
+            width="1376"
+            height="768"
+          />
+          <div class="clinic-hero-scrim" aria-hidden="true"></div>
+          <div class="container clinic-hero-stage-content">
+            <p class="clinic-hero-eyebrow">WELCOME TO PHARMAWALA POLYCLINIC</p>
+            <h1 class="clinic-hero-headline" id="clinic-banner-title">
+              Build a <span class="clinic-accent">Healthy</span> Today, Create a <span class="clinic-accent">Brighter</span> Tomorrow.
+            </h1>
+            <p class="clinic-hero-tagline">Your Health &bull; Your Future &bull; Our Commitment</p>
+          </div>
+        </div>
+
+        <div class="clinic-appt-band">
+          <div class="container clinic-appt-band-inner">
+            <h2 class="clinic-appt-band-title">Appointment</h2>
+            <p class="clinic-appt-band-desc">
+              Please call or WhatsApp on <strong>+91 8282082425</strong> for Consultation, Diagnostic Test, Health Checkup, Dental Appointment, Blood Test &amp; ECG Services
+            </p>
+            <a
+              class="clinic-appt-band-btn"
+              href="#clinic-appointment-form"
+              data-open-service-popup
+              data-popup-service="Polyclinic Doctor Appointment"
+            >Book An Appointment</a>
           </div>
         </div>
       </section>
