@@ -97,8 +97,8 @@ export function renderHeader(activePage = '') {
         ? 'images/pharmawala-logo-home.jpg'
         : 'images/pharmawala-logo.jpg'
   );
-  const clinicBrandUnitHtml = isClinic
-    ? `<span class="brand-unit-marquee"><span class="brand-unit-track"><span class="brand-unit-text">A Unit Of Pharmawala Medical Trust (PMT)</span></span></span>`
+  const clinicBrandUnitHtml = usesContainLogo
+    ? `<span class="brand-unit-marquee"><span class="brand-unit-track"><span class="brand-unit-text">A Unit Of Pharmawala Medical Trust</span></span></span>`
     : '';
   const clinicHref = resolveHref(CONFIG.CLINIC_URL);
   const clinicTargetAttr = /^https?:/i.test(CONFIG.CLINIC_URL) ? ' target="_blank" rel="noopener noreferrer"' : '';
