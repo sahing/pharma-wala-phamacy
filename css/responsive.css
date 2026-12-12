@@ -76,8 +76,8 @@
   .contact-grid,
   .shop-layout,
   .visit-card {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .trust-grid,
@@ -104,6 +104,7 @@
     grid-template-columns: 1fr;
   }
 
+  .shop-sidebar,
   .filter-panel,
   .pdp-gallery {
     position: static;
@@ -857,12 +858,39 @@
 
   .clinic-promo-content,
   .visit-card-main,
-  .pdp-module {
+  .pdp-module,
+  .form-card {
     padding: 20px 16px;
+  }
+
+  .contact-card {
+    padding: 16px;
+  }
+
+  .contact-phone-heading {
+    font-size: 21px;
+  }
+
+  .contact-card-actions .btn {
+    flex: 1 1 140px;
+  }
+
+  .contact-map-wrap {
+    margin-top: 24px;
+  }
+
+  .contact-map-wrap .map-frame {
+    height: 280px;
+    min-height: 260px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .contact-grid .form-card .btn-lg {
+    width: 100%;
   }
 
   .footer-showcase {

@@ -38,6 +38,9 @@ export const CONFIG = {
     'https://maps.google.com/maps?q=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144&t=&z=15&ie=UTF8&iwloc=&output=embed',
   MAP_DIRECTIONS_URL:
     'https://www.google.com/maps/search/?api=1&query=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144',
+  FACEBOOK_URL: 'https://www.facebook.com/pharmawalapharmacy',
+  YOUTUBE_URL: 'https://www.youtube.com/@pharmawalapharmacy',
+  INSTAGRAM_URL: 'https://www.instagram.com/pharmawalapharmacy',
 };
 
 /**
