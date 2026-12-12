@@ -5,7 +5,6 @@ import {defineConfig} from 'vite';
 const htmlPages = {
   main: path.resolve(__dirname, 'index.html'),
   shop: path.resolve(__dirname, 'shop.html'),
-  product: path.resolve(__dirname, 'product.html'),
   prescription: path.resolve(__dirname, 'prescription.html'),
   clinic: path.resolve(__dirname, 'clinic.html'),
   about: path.resolve(__dirname, 'about.html'),
@@ -30,7 +29,7 @@ export default defineConfig(() => {
           if (!fs.existsSync(distDir)) {
             return;
           }
-          for (const dirName of ['data', 'images']) {
+          for (const dirName of ['data', 'images', 'api', 'database']) {
             const srcDir = path.resolve(__dirname, dirName);
             const destDir = path.resolve(distDir, dirName);
             if (fs.existsSync(srcDir)) {

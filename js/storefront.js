@@ -15,10 +15,11 @@
     CLINIC_URL: 'clinic.html',
     ITEMS_PER_PAGE: 24,
     CURRENCY_SYMBOL: '₹',
+    API_ENDPOINT: 'api/save-enquiry.php',
   };
 
   var ICONS = {
-    whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.484.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.063.141.063.797-.188 1.5z"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
     droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 6.3 9.4A7.5 7.5 0 1 0 17.7 9.4L12 2.7Z"/></svg>',
@@ -60,6 +61,48 @@
     return 'mailto:' + email + (q ? '?' + q : '');
   }
 
+  function resolveApiUrl() {
+    if (window.location && window.location.protocol === 'file:') {
+      return 'http://localhost/pharma-wala-phamacy/' + CONFIG.API_ENDPOINT;
+    }
+    var prefix = (window.location && window.location.pathname || '').indexOf('/policies/') !== -1 ? '../' : '';
+    return prefix + CONFIG.API_ENDPOINT;
+  }
+
+  function submitEnquiryAjax(payload, onDone) {
+    var bodyPayload = Object.assign({}, payload, {
+      page_url: (window.location && window.location.pathname) || '',
+    });
+    if (typeof window.fetch !== 'function') {
+      if (typeof onDone === 'function') onDone({ ok: false, error: 'Fetch API unavailable' });
+      return;
+    }
+    window.fetch(resolveApiUrl(), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      body: JSON.stringify(bodyPayload),
+      keepalive: true,
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () { return {}; }).then(function (json) {
+          if (!resp.ok || json.ok === false) {
+            return { ok: false, error: json.error || 'Request failed (' + resp.status + ')' };
+          }
+          return json;
+        });
+      })
+      .then(function (result) {
+        if (typeof onDone === 'function') onDone(result);
+      })
+      .catch(function (err) {
+        if (typeof onDone === 'function') onDone({ ok: false, error: (err && err.message) || 'Network error' });
+      });
+  }
+
   function buildProductWhatsAppUrl(product) {
     if (!product) {
       return buildWhatsAppUrl('Hello ' + CONFIG.BRAND_NAME + ', I would like to enquire about medicines.');
@@ -96,13 +139,14 @@
 
   function getCategoryIcon(categoryName) {
     var lower = String(categoryName || '').toLowerCase();
-    if (lower.indexOf('diabet') !== -1) return ICONS.droplet;
-    if (lower.indexOf('vitamin') !== -1 || lower.indexOf('nutrit') !== -1) return ICONS.sun;
-    if (lower.indexOf('device') !== -1 || lower.indexOf('monitor') !== -1) return ICONS.activity;
     if (lower.indexOf('ayurved') !== -1 || lower.indexOf('herbal') !== -1) return ICONS.leaf;
-    if (lower.indexOf('baby') !== -1 || lower.indexOf('mother') !== -1) return ICONS.heart;
-    if (lower.indexOf('first aid') !== -1 || lower.indexOf('ortho') !== -1) return ICONS.bandage;
-    if (lower.indexOf('personal') !== -1 || lower.indexOf('skin') !== -1) return ICONS.shield;
+    if (lower.indexOf('baby') !== -1) return ICONS.heart;
+    if (lower.indexOf('cosmetic') !== -1 || lower.indexOf('hygiene') !== -1) return ICONS.sun;
+    if (lower.indexOf('food') !== -1 || lower.indexOf('nutrit') !== -1) return ICONS.droplet;
+    if (lower.indexOf('otc') !== -1) return ICONS.shield;
+    if (lower.indexOf('oral') !== -1) return ICONS.info || ICONS.pill;
+    if (lower.indexOf('stationary') !== -1 || lower.indexOf('pad') !== -1 || lower.indexOf('diaper') !== -1) return ICONS.activity;
+    if (lower.indexOf('surgical') !== -1 || lower.indexOf('ortho') !== -1) return ICONS.bandage;
     return ICONS.pill;
   }
 
@@ -228,13 +272,12 @@
   }
 
   function renderProductCard(product) {
-    var detailUrl = 'product.html?id=' + encodeURIComponent(product.id);
     var metaText = [product.brand, product.pack_size].filter(Boolean).join(' · ');
     var waUrl = buildProductWhatsAppUrl(product);
 
     return (
       '<article class="product-card" data-product-id="' + escapeHtml(product.id) + '">' +
-        '<a class="product-card-media" href="' + detailUrl + '">' +
+        '<a class="product-card-media" href="' + waUrl + '" data-zoom-src="' + escapeHtml(product.image) + '" data-zoom-title="' + escapeHtml(product.name) + '" data-wa-url="' + waUrl + '" target="_blank" rel="noopener noreferrer" aria-label="Zoom image of ' + escapeHtml(product.name) + '">' +
           '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'images/placeholder.svg\';" />' +
           '<span class="product-badge-row">' +
             (product.prescription_required
@@ -246,7 +289,7 @@
         '</a>' +
         '<div class="product-card-body">' +
           (metaText ? '<div class="product-card-meta">' + escapeHtml(metaText) + '</div>' : '') +
-          '<h3 class="product-card-title"><a href="' + detailUrl + '">' + escapeHtml(product.name) + '</a></h3>' +
+          '<h3 class="product-card-title"><a href="' + waUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(product.name) + '</a></h3>' +
           (product.composition ? '<p class="product-card-salt">' + escapeHtml(product.composition) + '</p>' : '') +
           '<div class="product-card-footer">' +
             '<div class="price-block">' +
@@ -303,13 +346,201 @@
     });
   }
 
+  function normalizeIndianMobile(raw) {
+    var digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) {
+      digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.indexOf('0') === 0) {
+      digits = digits.slice(1);
+    }
+    return digits.slice(0, 10);
+  }
+
+  function initHomeServicePopup() {
+    var popup = document.getElementById('home-service-popup');
+    if (!popup || popup.dataset.initialized === '1') return;
+    popup.dataset.initialized = '1';
+
+    var backdrop = document.getElementById('home-service-popup-backdrop');
+    var closeBtn = document.getElementById('home-popup-close');
+    var skipBtn = document.getElementById('home-popup-skip');
+    var doneBtn = document.getElementById('home-popup-done');
+    var form = document.getElementById('home-service-popup-form');
+    var successBox = document.getElementById('home-popup-success');
+    var summaryEl = document.getElementById('home-popup-success-summary');
+    var waLink = document.getElementById('home-popup-wa-link');
+
+    var nameInput = document.getElementById('popup-customer-name');
+    var mobileInput = document.getElementById('popup-customer-mobile');
+    var serviceSelect = document.getElementById('popup-customer-service');
+    var errName = document.getElementById('popup-err-name');
+    var errMobile = document.getElementById('popup-err-mobile');
+    var errService = document.getElementById('popup-err-service');
+    var phoneWrap = mobileInput && mobileInput.closest ? mobileInput.closest('.phone-input-wrap') : null;
+
+    var hideTimer = null;
+    var lastTrigger = null;
+    var userDismissed = false;
+
+    function openPopup(triggerEl) {
+      userDismissed = false;
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      lastTrigger = triggerEl || document.activeElement;
+      var presetService = triggerEl && triggerEl.getAttribute ? triggerEl.getAttribute('data-popup-service') : '';
+      if (presetService && serviceSelect) {
+        serviceSelect.value = presetService;
+        serviceSelect.classList.remove('is-invalid');
+        if (errService) errService.textContent = '';
+      }
+      if (form && successBox) {
+        form.hidden = false;
+        successBox.hidden = true;
+      }
+      popup.hidden = false;
+      popup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('popup-open');
+      window.requestAnimationFrame(function () {
+        popup.classList.add('is-open');
+        if (nameInput && typeof nameInput.focus === 'function') nameInput.focus();
+      });
+    }
+
+    function closePopup() {
+      userDismissed = true;
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      popup.classList.remove('is-open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('popup-open');
+      document.body.classList.remove('home-popup-open');
+      hideTimer = setTimeout(function () {
+        if (!popup.classList.contains('is-open')) {
+          popup.hidden = true;
+        }
+      }, 230);
+      if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger !== document.body) {
+        lastTrigger.focus();
+      }
+    }
+
+    if (backdrop) backdrop.addEventListener('click', closePopup);
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    if (skipBtn) skipBtn.addEventListener('click', closePopup);
+    if (doneBtn) doneBtn.addEventListener('click', closePopup);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('is-open')) {
+        closePopup();
+      }
+    });
+
+    document.querySelectorAll('[data-open-service-popup]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openPopup(btn);
+      });
+    });
+
+    if (mobileInput) {
+      mobileInput.addEventListener('input', function () {
+        mobileInput.value = normalizeIndianMobile(mobileInput.value);
+        if (phoneWrap) phoneWrap.classList.remove('is-invalid');
+        mobileInput.classList.remove('is-invalid');
+        if (errMobile) errMobile.textContent = '';
+      });
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener('input', function () {
+        nameInput.classList.remove('is-invalid');
+        if (errName) errName.textContent = '';
+      });
+    }
+
+    if (serviceSelect) {
+      serviceSelect.addEventListener('change', function () {
+        serviceSelect.classList.remove('is-invalid');
+        if (errService) errService.textContent = '';
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = String(nameInput ? nameInput.value : '').trim();
+        var mobile = normalizeIndianMobile(mobileInput ? mobileInput.value : '');
+        var service = String(serviceSelect ? serviceSelect.value : '').trim();
+
+        if (mobileInput) mobileInput.value = mobile;
+
+        var nameMsg = name.length < 2 ? 'Please enter your full name.' : '';
+        var mobileMsg = mobile.length !== 10 ? 'Please enter a valid 10-digit mobile number.' : '';
+        var serviceMsg = !service ? 'Please select a service.' : '';
+
+        if (nameInput) nameInput.classList.toggle('is-invalid', Boolean(nameMsg));
+        if (mobileInput) mobileInput.classList.toggle('is-invalid', Boolean(mobileMsg));
+        if (phoneWrap) phoneWrap.classList.toggle('is-invalid', Boolean(mobileMsg));
+        if (serviceSelect) serviceSelect.classList.toggle('is-invalid', Boolean(serviceMsg));
+
+        if (errName) errName.textContent = nameMsg;
+        if (errMobile) errMobile.textContent = mobileMsg;
+        if (errService) errService.textContent = serviceMsg;
+
+        if (nameMsg || mobileMsg || serviceMsg) {
+          if (nameMsg && nameInput) nameInput.focus();
+          else if (mobileMsg && mobileInput) mobileInput.focus();
+          else if (serviceSelect) serviceSelect.focus();
+          return;
+        }
+
+        var message = [
+          'Hello ' + CONFIG.BRAND_NAME + ', I would like to request a service:',
+          'Name: ' + name,
+          'Mobile Number: +91 ' + mobile,
+          'Service: ' + service
+        ].join('\n');
+
+        var waUrl = buildWhatsAppUrl(message);
+
+        if (waLink) waLink.setAttribute('href', waUrl);
+        if (summaryEl) {
+          summaryEl.textContent = 'Thank you, ' + name + '. Saving your ' + service + ' enquiry (+91 ' + mobile + ') and opening WhatsApp...';
+        }
+
+        form.hidden = true;
+        if (successBox) successBox.hidden = false;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+        submitEnquiryAjax({
+          form_type: 'home_popup',
+          name: name,
+          mobile: mobile,
+          service: service,
+          whatsapp_url: waUrl,
+        }, function (res) {
+          if (!summaryEl) return;
+          if (res.ok) {
+            summaryEl.textContent = 'Saved (Ref #' + res.id + ') for ' + name + ' — ' + service + ' (+91 ' + mobile + '). Tap below if WhatsApp did not open automatically.';
+          } else {
+            summaryEl.textContent = 'Thank you, ' + name + '. Your ' + service + ' enquiry (+91 ' + mobile + ') is ready on WhatsApp. Tap below if WhatsApp did not open automatically.';
+          }
+        });
+      });
+    }
+  }
+
   function initHome(products) {
     initAccordions();
+    initHomeServicePopup();
     var categories = extractCategories(products);
     var catGrid = document.getElementById('home-categories-grid');
     if (catGrid) {
       catGrid.innerHTML = categories
-        .slice(0, 8)
         .map(function (cat) {
           return (
             '<a class="category-card" href="shop.html?category=' + encodeURIComponent(cat.name) + '">' +
@@ -340,10 +571,9 @@
     }
 
     if (featuredTabs) {
-      var topCats = categories.slice(0, 5);
       featuredTabs.innerHTML =
         '<button type="button" class="category-pill is-active" data-home-cat="">Featured</button>' +
-        topCats
+        categories
           .map(function (cat) {
             return '<button type="button" class="category-pill" data-home-cat="' + escapeHtml(cat.name) + '">' + escapeHtml(cat.name) + '</button>';
           })
@@ -539,87 +769,6 @@
     renderShop();
   }
 
-  function initProduct(products) {
-    var root = document.getElementById('pdp-root');
-    var relatedRoot = document.getElementById('pdp-related-grid');
-    if (!root) return;
-
-    var id = new URLSearchParams(window.location.search).get('id');
-    var product = products.find(function (p) { return p.id === id; }) || (!id ? products[0] : null);
-    if (!product) {
-      root.innerHTML =
-        '<div class="state-card">' +
-          '<h1>Product not found</h1>' +
-          '<p>This medicine may have moved or been updated in our Baruipur catalogue.</p>' +
-          '<a class="btn btn-primary" href="shop.html">Browse All Medicines</a>' +
-        '</div>';
-      return;
-    }
-
-    document.title = product.name + ' | ' + CONFIG.BRAND_NAME;
-    var waBuyUrl = buildProductWhatsAppUrl(product);
-    var detailBlocks = [
-      { title: 'Overview & Description', body: product.description },
-      { title: 'Key Uses', body: product.uses },
-      { title: 'Dosage Guidance', body: product.dosage },
-      { title: 'Safety & Side Effects Note', body: product.side_effects },
-      { title: 'Storage Instructions', body: product.storage },
-    ].filter(function (b) { return b.body; });
-
-    root.innerHTML =
-      '<nav class="breadcrumb" aria-label="Breadcrumb">' +
-        '<a href="index.html">Home</a>' +
-        '<span aria-hidden="true">/</span>' +
-        '<a href="shop.html?category=' + encodeURIComponent(product.category) + '">' + escapeHtml(product.category) + '</a>' +
-        '<span aria-hidden="true">/</span>' +
-        '<span aria-current="page">' + escapeHtml(product.name) + '</span>' +
-      '</nav>' +
-      '<div class="pdp-grid">' +
-        '<div class="pdp-gallery">' +
-          '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'images/placeholder.svg\';" />' +
-          '<span class="product-badge-row">' +
-            (product.prescription_required ? '<span class="product-rx-flag">Rx Required</span>' : '<span class="product-otc-flag">OTC</span>') +
-          '</span>' +
-        '</div>' +
-        '<div class="pdp-module">' +
-          '<div class="pdp-meta-line">' + escapeHtml([product.brand, product.category, product.pack_size].filter(Boolean).join(' · ')) + '</div>' +
-          '<h1 class="pdp-title">' + escapeHtml(product.name) + '</h1>' +
-          (product.composition ? '<p class="pdp-composition"><strong>Composition:</strong> ' + escapeHtml(product.composition) + '</p>' : '') +
-          '<div class="pdp-price-box">' +
-            '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;" class="tabular-nums">' +
-              '<span class="pdp-price-main">' + formatINR(product.price) + '</span>' +
-              (product.mrp > product.price ? '<span class="price-mrp" style="font-size:16px;">MRP ' + formatINR(product.mrp) + '</span>' : '') +
-              (product.discount > 0 ? '<span class="price-discount" style="font-size:15px;">Save ' + product.discount + '% (' + formatINR(product.mrp - product.price) + ')</span>' : '') +
-            '</div>' +
-            '<div style="font-size:13px;color:var(--ink-muted);margin-top:6px;">Inclusive of all taxes · ' + (product.in_stock ? 'In stock at our Baruipur store' : 'Currently out of stock') + '</div>' +
-          '</div>' +
-          (product.prescription_required
-            ? '<div class="rx-notice-box" role="note"><strong>Prescription Required (Schedule H / H1):</strong> A valid doctor\'s prescription is required before dispatch. You can share it on WhatsApp or via our <a href="prescription.html" style="text-decoration:underline;font-weight:600;">Upload Prescription</a> page.</div>'
-            : '') +
-          '<div class="pdp-actions">' +
-            '<a class="btn btn-whatsapp btn-lg" href="' + waBuyUrl + '" target="_blank" rel="noopener noreferrer">' + ICONS.whatsapp + '<span>' + (product.in_stock ? 'Order on WhatsApp' : 'Enquire Restock on WhatsApp') + '</span></a>' +
-            '<a class="btn btn-secondary btn-lg" href="' + buildTelUrl() + '">' + ICONS.phone + '<span>Call ' + CONFIG.PHONE_RAW + '</span></a>' +
-            (product.prescription_required ? '<a class="btn btn-soft btn-lg" href="prescription.html">Upload Prescription</a>' : '') +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      (detailBlocks.length
-        ? '<div class="pdp-details-grid">' +
-            detailBlocks.map(function (block) {
-              return '<section class="info-panel"><h3>' + escapeHtml(block.title) + '</h3><p>' + escapeHtml(block.body) + '</p></section>';
-            }).join('') +
-          '</div>'
-        : '') +
-      '<div class="disclaimer-box" role="note"><strong>Medical Disclaimer:</strong> Product information on ' + escapeHtml(CONFIG.BRAND_NAME) + ' is provided for general reference only and is not a substitute for qualified medical advice, diagnosis, or treatment. Always consult a registered medical practitioner before starting, stopping, or changing any medication.</div>';
-
-    if (relatedRoot) {
-      var sameCat = products.filter(function (p) { return p.id !== product.id && p.category === product.category && p.in_stock; });
-      var rest = products.filter(function (p) { return p.id !== product.id && p.category !== product.category && p.in_stock; });
-      var related = sameCat.concat(rest).slice(0, 4);
-      relatedRoot.innerHTML = related.map(renderProductCard).join('');
-    }
-  }
-
   function initPrescription() {
     var form = document.getElementById('prescription-form');
     var dropzone = document.getElementById('rx-dropzone');
@@ -689,16 +838,35 @@
         notes ? 'Notes: ' + notes : '',
       ].filter(Boolean).join('\n');
 
+      var waUrl = buildWhatsAppUrl(msg);
       resultEl.hidden = false;
       resultEl.innerHTML =
         '<div class="info-panel" style="margin-top:20px;background:var(--color-primary-soft);border-color:var(--color-primary-border);">' +
           '<h3 style="color:var(--color-primary-dark);">Ready to send your prescription</h3>' +
+          '<p data-db-status style="margin-bottom:8px;font-size:13.5px;color:var(--color-primary-dark);font-weight:600;">Saving prescription request...</p>' +
           '<p style="margin-bottom:14px;">Tap WhatsApp or Email below and attach your prescription file' + (selectedFile ? ' (<strong>' + escapeHtml(selectedFile.name) + '</strong>)' : '') + '. Our pharmacist will verify stock and call you with the exact bill before dispatch.</p>' +
           '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
-            '<a class="btn btn-whatsapp" href="' + buildWhatsAppUrl(msg) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
+            '<a class="btn btn-whatsapp" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
             '<a class="btn btn-secondary" href="' + buildMailtoUrl(CONFIG.PHARMACY_EMAIL, 'Prescription Order - ' + name + ' (' + phone + ')', msg) + '">Send via Email (' + CONFIG.PHARMACY_EMAIL + ')</a>' +
           '</div>' +
         '</div>';
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      submitEnquiryAjax({
+        form_type: 'prescription_order',
+        name: name,
+        mobile: phone,
+        service: 'Prescription Order',
+        message: notes,
+        attachment_name: selectedFile ? selectedFile.name : '',
+        whatsapp_url: waUrl,
+      }, function (res) {
+        var dbStatusEl = resultEl.querySelector('[data-db-status]');
+        if (!dbStatusEl) return;
+        dbStatusEl.textContent = res.ok
+          ? 'Saved to database (Ref #' + res.id + ') and sent to WhatsApp.'
+          : 'Ready on WhatsApp (database offline — tap Send via WhatsApp above).';
+      });
     });
   }
 
@@ -706,6 +874,7 @@
     var form = document.getElementById(formId);
     if (!form) return;
     var output = document.getElementById(formId + '-result');
+    var isClinic = formId === 'clinic-appointment-form';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var nameEl = form.querySelector('[name="name"]');
@@ -721,22 +890,156 @@
       }
       if (errEl) errEl.textContent = '';
       var body = defaultSubject + '\nName: ' + name + '\nPhone: ' + phone + '\nMessage: ' + message;
+      var waUrl = buildWhatsAppUrl(body);
       if (output) {
         output.hidden = false;
         output.innerHTML =
           '<div class="info-panel" style="margin-top:16px;background:var(--color-primary-soft);border-color:var(--color-primary-border);">' +
             '<h3>Enquiry prepared</h3>' +
+            '<p data-db-status style="margin-bottom:8px;font-size:13.5px;color:var(--color-primary-dark);font-weight:600;">Saving enquiry and opening WhatsApp...</p>' +
             '<p style="margin-bottom:12px;">Choose WhatsApp for fastest response or send via email to ' + escapeHtml(targetEmail) + '.</p>' +
             '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-              '<a class="btn btn-whatsapp btn-sm" href="' + buildWhatsAppUrl(body) + '" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>' +
+              '<a class="btn btn-whatsapp btn-sm" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>' +
               '<a class="btn btn-secondary btn-sm" href="' + buildMailtoUrl(targetEmail, defaultSubject + ' — ' + name, body) + '">Send via Email</a>' +
             '</div>' +
           '</div>';
       }
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      submitEnquiryAjax({
+        form_type: isClinic ? 'clinic_appointment' : 'contact_enquiry',
+        name: name,
+        mobile: phone,
+        service: isClinic ? 'Polyclinic Appointment' : 'General Enquiry',
+        message: message,
+        whatsapp_url: waUrl,
+      }, function (res) {
+        var dbStatusEl = output && output.querySelector('[data-db-status]');
+        if (!dbStatusEl) return;
+        dbStatusEl.textContent = res.ok
+          ? 'Saved to database (Ref #' + res.id + ') and sent to WhatsApp.'
+          : 'Prepared for WhatsApp (database offline — tap Send on WhatsApp above).';
+      });
     });
   }
 
+  function initCarousel(carouselId, intervalMs) {
+    var root = document.getElementById(carouselId);
+    if (!root || root.dataset.carouselReady === '1') return;
+    var track = root.querySelector('[data-carousel-track]');
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-slide]'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.carousel-dot'));
+    var prevBtns = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-prev]'));
+    var nextBtns = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-next]'));
+    var progressEl = root.querySelector('[data-carousel-progress]');
+    if (!track || slides.length <= 1) return;
+
+    root.dataset.carouselReady = '1';
+    var duration = intervalMs || 4500;
+    root.style.setProperty('--carousel-interval', duration + 'ms');
+
+    var index = 0;
+    var timer = null;
+    var isPaused = false;
+    var touchStartX = 0;
+    var touchStartY = 0;
+
+    function restartProgress() {
+      var els = [progressEl].concat(dots.map(function (d) { return d.querySelector('.carousel-dot-fill'); }));
+      els.forEach(function (el) { if (el) el.classList.remove('is-running'); });
+      void root.offsetWidth;
+      if (!isPaused) {
+        els.forEach(function (el) { if (el) el.classList.add('is-running'); });
+      }
+    }
+
+    function scheduleNext() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (isPaused || document.hidden) return;
+      timer = setTimeout(function () {
+        timer = null;
+        goTo(index + 1);
+      }, duration);
+    }
+
+    function goTo(nextIdx) {
+      index = (nextIdx + slides.length) % slides.length;
+      track.style.transform = 'translate3d(-' + index * 100 + '%, 0, 0)';
+      slides.forEach(function (slide, i) {
+        var active = i === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !active;
+      });
+      dots.forEach(function (dot, i) {
+        dot.setAttribute('aria-selected', String(i === index));
+      });
+      restartProgress();
+      scheduleNext();
+    }
+
+    prevBtns.forEach(function (btn) { btn.addEventListener('click', function () { goTo(index - 1); }); });
+    nextBtns.forEach(function (btn) { btn.addEventListener('click', function () { goTo(index + 1); }); });
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); }); });
+    root.addEventListener('touchstart', function (e) {
+      touchStartX = (e.changedTouches[0] && e.changedTouches[0].clientX) || 0;
+      touchStartY = (e.changedTouches[0] && e.changedTouches[0].clientY) || 0;
+      isPaused = true;
+      scheduleNext();
+    }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      var diffX = touchStartX - ((e.changedTouches[0] && e.changedTouches[0].clientX) || 0);
+      var diffY = touchStartY - ((e.changedTouches[0] && e.changedTouches[0].clientY) || 0);
+      isPaused = false;
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) goTo(diffX > 0 ? index + 1 : index - 1);
+      else scheduleNext();
+    }, { passive: true });
+    root.addEventListener('mouseenter', function () { isPaused = true; scheduleNext(); });
+    root.addEventListener('mouseleave', function () { isPaused = false; scheduleNext(); });
+    document.addEventListener('visibilitychange', scheduleNext);
+    goTo(0);
+  }
+
   function initClinicSpecialities() {
+    var deptTabs = document.getElementById('all-doctors-tabs');
+    var deptGrid = document.getElementById('all-doctors-grid');
+    if (deptTabs && deptGrid) {
+      deptTabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-dept-filter]');
+        if (!btn) return;
+        var selected = btn.getAttribute('data-dept-filter') || '';
+        deptTabs.querySelectorAll('.category-pill').forEach(function (pill) {
+          pill.classList.toggle('is-active', pill === btn);
+        });
+        deptGrid.querySelectorAll('.doctor-card[data-department]').forEach(function (card) {
+          var match = !selected || card.getAttribute('data-department') === selected;
+          card.hidden = !match;
+        });
+      });
+    }
+
+    document.querySelectorAll('.doctor-book-link[data-doctor]').forEach(function (btn) {
+      var doctor = btn.getAttribute('data-doctor');
+      if (!doctor) return;
+      var dept = btn.getAttribute('data-department') || 'Polyclinic';
+      var schedule = btn.getAttribute('data-schedule') || '';
+      var waText =
+        'Hello ' +
+        CONFIG.CLINIC_NAME +
+        ', I would like to book an appointment with ' +
+        doctor +
+        ' (' +
+        dept +
+        ')' +
+        (schedule ? ' — Available: ' + schedule : '') +
+        '.';
+      btn.setAttribute('href', buildWhatsAppUrl(waText));
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
+    });
+
     var form = document.getElementById('clinic-appointment-form');
     if (!form) return;
 
@@ -752,32 +1055,6 @@
         e.preventDefault();
         if (msgEl) {
           msgEl.value = 'Doctor appointment request for ' + specialty + ' specialist at Pharmawala Polyclinic. Preferred date/time: ';
-        }
-        if (typeof form.scrollIntoView === 'function') {
-          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        setTimeout(function () {
-          if (nameEl && typeof nameEl.focus === 'function') nameEl.focus();
-        }, 350);
-      });
-    });
-
-    document.querySelectorAll('.doctor-book-link[data-doctor]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        var doctor = btn.getAttribute('data-doctor');
-        if (!doctor) return;
-        e.preventDefault();
-        var dept = btn.getAttribute('data-department') || 'Polyclinic';
-        var schedule = btn.getAttribute('data-schedule') || '';
-        if (msgEl) {
-          msgEl.value =
-            'Appointment request with ' +
-            doctor +
-            ' (' +
-            dept +
-            ')' +
-            (schedule ? ' — Available: ' + schedule : '') +
-            '. Patient concern / preferred date: ';
         }
         if (typeof form.scrollIntoView === 'function') {
           form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -847,11 +1124,182 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initImageZoomLightbox() {
+    if (window.__PHARMAWALA_ZOOM_READY__) return;
+    window.__PHARMAWALA_ZOOM_READY__ = true;
+
+    var modal = document.getElementById('category-image-lightbox');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'category-image-lightbox';
+      modal.className = 'image-lightbox-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'image-lightbox-title');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.hidden = true;
+      modal.innerHTML =
+        '<div class="image-lightbox-topbar">' +
+          '<h2 class="image-lightbox-title" id="image-lightbox-title">Category Image</h2>' +
+          '<div class="image-lightbox-controls">' +
+            '<button type="button" class="image-lightbox-btn" id="image-lightbox-zoom-out" aria-label="Zoom out">&minus;</button>' +
+            '<span class="image-lightbox-zoom-badge" id="image-lightbox-zoom-label">100%</span>' +
+            '<button type="button" class="image-lightbox-btn" id="image-lightbox-zoom-in" aria-label="Zoom in">+</button>' +
+            '<button type="button" class="image-lightbox-btn" id="image-lightbox-reset" aria-label="Reset zoom to 100%">Reset</button>' +
+            '<button type="button" class="image-lightbox-btn image-lightbox-close" id="image-lightbox-close" aria-label="Close image preview">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="image-lightbox-stage" id="image-lightbox-stage">' +
+          '<img class="image-lightbox-img" id="image-lightbox-img" src="" alt="" />' +
+        '</div>' +
+        '<div class="image-lightbox-footer">' +
+          '<span>Tap image or press + / &minus; to zoom in &amp; out · Esc to close</span>' +
+          '<a class="btn btn-whatsapp btn-sm" id="image-lightbox-wa" href="' + buildWhatsAppUrl() + '" target="_blank" rel="noopener noreferrer">' +
+            ICONS.whatsapp +
+            '<span>Order on WhatsApp</span>' +
+          '</a>' +
+        '</div>';
+      document.body.appendChild(modal);
+    }
+
+    var stage = document.getElementById('image-lightbox-stage');
+    var img = document.getElementById('image-lightbox-img');
+    var titleEl = document.getElementById('image-lightbox-title');
+    var zoomLabel = document.getElementById('image-lightbox-zoom-label');
+    var zoomInBtn = document.getElementById('image-lightbox-zoom-in');
+    var zoomOutBtn = document.getElementById('image-lightbox-zoom-out');
+    var resetBtn = document.getElementById('image-lightbox-reset');
+    var closeBtn = document.getElementById('image-lightbox-close');
+    var waLink = document.getElementById('image-lightbox-wa');
+
+    var MIN_ZOOM = 1;
+    var MAX_ZOOM = 3;
+    var STEP = 0.5;
+    var zoom = 1;
+    var baseWidth = 0;
+    var hideTimer = null;
+    var lastTrigger = null;
+
+    function applyZoom(nextZoom) {
+      var clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(nextZoom * 100) / 100));
+      zoom = clamped;
+      if (zoom <= 1) {
+        img.style.width = '';
+        img.classList.remove('is-zoomed');
+        if (stage) stage.classList.remove('is-zoomed');
+      } else {
+        if (!baseWidth) {
+          var measured = img.getBoundingClientRect ? img.getBoundingClientRect().width : 0;
+          baseWidth = measured > 120 ? measured : Math.min(760, Math.round((window.innerWidth || 960) * 0.88));
+        }
+        img.classList.add('is-zoomed');
+        if (stage) stage.classList.add('is-zoomed');
+        img.style.width = Math.round(baseWidth * zoom) + 'px';
+      }
+      if (zoomLabel) zoomLabel.textContent = Math.round(zoom * 100) + '%';
+      if (zoomOutBtn) zoomOutBtn.disabled = zoom <= MIN_ZOOM;
+      if (zoomInBtn) zoomInBtn.disabled = zoom >= MAX_ZOOM;
+      if (resetBtn) resetBtn.disabled = zoom <= MIN_ZOOM;
+    }
+
+    function openLightbox(src, title, waUrl, triggerEl) {
+      if (!src) return;
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      lastTrigger = triggerEl || document.activeElement;
+      baseWidth = 0;
+      img.src = src;
+      img.alt = title || 'Category image preview';
+      if (titleEl) titleEl.textContent = title || 'Category Image';
+      if (waLink) waLink.setAttribute('href', waUrl || buildWhatsAppUrl());
+
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('popup-open');
+      applyZoom(1);
+      window.requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        baseWidth = 0;
+        if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
+      });
+    }
+
+    function closeLightbox() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('popup-open');
+      hideTimer = setTimeout(function () {
+        if (!modal.classList.contains('is-open')) {
+          modal.hidden = true;
+          applyZoom(1);
+        }
+      }, 200);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var mediaTrigger = e.target && e.target.closest ? e.target.closest('#home-featured-grid .product-card-media, #shop-products-grid .product-card-media') : null;
+      if (!mediaTrigger) return;
+      e.preventDefault();
+      var imgChild = mediaTrigger.querySelector('img');
+      var src = mediaTrigger.getAttribute('data-zoom-src') || (imgChild && imgChild.getAttribute('src')) || '';
+      var title = mediaTrigger.getAttribute('data-zoom-title') || (imgChild && imgChild.getAttribute('alt')) || 'Category Image';
+      var waUrl = mediaTrigger.getAttribute('data-wa-url') || mediaTrigger.getAttribute('href') || '';
+      openLightbox(src, title, waUrl, mediaTrigger);
+    });
+
+    if (img) {
+      img.addEventListener('click', function (e) {
+        e.stopPropagation();
+        applyZoom(zoom > 1 ? 1 : 2);
+      });
+    }
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function () { applyZoom(zoom + STEP); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { applyZoom(zoom - STEP); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { applyZoom(1); });
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+    if (stage) {
+      stage.addEventListener('click', function (e) {
+        if (e.target === stage && zoom <= 1) {
+          closeLightbox();
+        }
+      });
+      stage.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var delta = e.deltaY < 0 ? 0.25 : -0.25;
+        applyZoom(zoom + delta);
+      }, { passive: false });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        applyZoom(zoom + STEP);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        applyZoom(zoom - STEP);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        applyZoom(1);
+      }
+    });
+  }
+
+  function bootstrapStorefront() {
     if (window.__PHARMAWALA_APP_READY__ || window.__PHARMAWALA_STOREFRONT_READY__) return;
     window.__PHARMAWALA_STOREFRONT_READY__ = true;
 
     initFooterAccordions();
+    initImageZoomLightbox();
 
     var openNow = isStoreOpenNow();
     document.querySelectorAll('[data-store-status-card]').forEach(function (el) {
@@ -900,12 +1348,18 @@
     var products = getCatalog();
     if (page === 'home') initHome(products);
     else if (page === 'shop') initShop(products);
-    else if (page === 'product') initProduct(products);
     else if (page === 'prescription') initPrescription();
     else if (page === 'clinic') {
       initClinicSpecialities();
+      initHomeServicePopup();
       initEnquiryForm('clinic-appointment-form', CONFIG.POLYCLINIC_EMAIL, 'Pharmawala Polyclinic Appointment Request');
     }
     else if (page === 'contact') initEnquiryForm('contact-enquiry-form', CONFIG.PHARMACY_EMAIL, 'Pharmawala Pharmacy Website Enquiry');
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapStorefront);
+  } else {
+    bootstrapStorefront();
+  }
 })();

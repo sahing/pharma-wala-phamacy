@@ -36,27 +36,26 @@ test('normalizeProduct maps missing fields defensively and auto-computes discoun
 
 test('filterProducts, sortProducts, extractCategories and paginateProducts work without search', () => {
   const catalog = [
-    normalizeProduct({ id: '1', name: 'Dolo 650', brand: 'Micro Labs', category: 'Medicines', price: 30, mrp: 35, prescription_required: false, in_stock: true }),
-    normalizeProduct({ id: '2', name: 'Glycomet GP 1', brand: 'USV', category: 'Diabetes Care', price: 120, mrp: 150, prescription_required: true, in_stock: true }),
-    normalizeProduct({ id: '3', name: 'Nebulizer', brand: 'Omron', category: 'Healthcare Devices', price: 2100, mrp: 2500, prescription_required: false, in_stock: false }),
+    normalizeProduct({ id: '1', name: 'Dolo 650', brand: 'Micro Labs', category: 'Medicine', price: 30, mrp: 35, prescription_required: false, in_stock: true }),
+    normalizeProduct({ id: '2', name: 'Ensure Care', brand: 'Ensure', category: 'Food Items', price: 760, mrp: 865, prescription_required: false, in_stock: true }),
+    normalizeProduct({ id: '3', name: 'Tynor Knee Cap', brand: 'Tynor', category: 'Surgical Items', price: 495, mrp: 580, prescription_required: false, in_stock: false }),
   ];
 
   assert.equal(extractCategories(catalog).length, 3);
-  assert.deepEqual(extractBrands(catalog), ['Micro Labs', 'Omron', 'USV']);
+  assert.deepEqual(extractBrands(catalog), ['Ensure', 'Micro Labs', 'Tynor']);
 
-  const byCategory = filterProducts(catalog, { category: 'Diabetes Care' });
+  const byCategory = filterProducts(catalog, { category: 'Food Items' });
   assert.equal(byCategory.length, 1);
   assert.equal(byCategory[0].id, '2');
 
   const rxOnly = filterProducts(catalog, { rxMode: 'rx' });
-  assert.equal(rxOnly.length, 1);
-  assert.equal(rxOnly[0].id, '2');
+  assert.equal(rxOnly.length, 0);
 
   const inStockOnly = filterProducts(catalog, { inStockOnly: true });
   assert.equal(inStockOnly.length, 2);
 
   const sortedDesc = sortProducts(catalog, 'price-desc');
-  assert.equal(sortedDesc[0].id, '3');
+  assert.equal(sortedDesc[0].id, '2');
 
   const page = paginateProducts(catalog, 1, 2);
   assert.equal(page.items.length, 2);
