@@ -38,9 +38,12 @@ export const CONFIG = {
     'https://maps.google.com/maps?q=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144&t=&z=15&ie=UTF8&iwloc=&output=embed',
   MAP_DIRECTIONS_URL:
     'https://www.google.com/maps/search/?api=1&query=Uttar+Khodarbazar,+Baruipur-Kalyanpur+Road,+Baruipur,+Kolkata-700144',
-  FACEBOOK_URL: 'https://www.facebook.com/pharmawalapharmacy',
-  YOUTUBE_URL: 'https://www.youtube.com/@pharmawalapharmacy',
-  INSTAGRAM_URL: 'https://www.instagram.com/pharmawalapharmacy',
+  FACEBOOK_URL: 'https://www.facebook.com/share/1HeJfxyJVo/',
+  YOUTUBE_URL: 'https://youtube.com/@pharmawalapharmacy?si=iKQxrEK9-AEJ7K0A',
+  INSTAGRAM_URL: 'https://www.instagram.com/pharmawalapharmacy?gwpx=ZHlhYXBpM3AzdTg=',
+  CLINIC_FACEBOOK_URL: 'https://www.facebook.com/share/1FX3C1nzwP/',
+  CLINIC_YOUTUBE_URL: 'https://youtube.com/@pharmawalapolyclinic?si=PX4hsDjg1VXqvEl1',
+  CLINIC_INSTAGRAM_URL: 'https://www.instagram.com/pharmawalaclinic?dmpr=MTJwNWlmZDMzdzRtZw==',
 };
 
 /**

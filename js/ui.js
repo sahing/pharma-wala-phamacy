@@ -91,18 +91,13 @@ export function renderHeader(activePage = '') {
   if (!target) return;
 
   const isClinic = activePage === 'clinic';
-  const isHome = activePage === 'home';
-  const usesContainLogo = isHome || isClinic;
+  const usesContainLogo = true;
   const headerLogoSrc = resolveHref(
-    isClinic
-      ? 'images/pharmawala-polyclinic-logo.jpg'
-      : isHome
-        ? 'images/pharmawala-logo-home.jpg'
-        : 'images/pharmawala-logo.jpg'
+    isClinic ? 'images/pharmawala-polyclinic-logo.jpg' : 'images/pharmawala-logo-home.jpg'
   );
-  const clinicBrandUnitHtml = usesContainLogo
+  const clinicBrandUnitHtml = isClinic
     ? `<span class="brand-unit-marquee"><span class="brand-unit-track"><span class="brand-unit-text">A Unit Of Pharmawala Medical Trust</span></span></span>`
-    : '';
+    : `<span class="brand-unit-marquee"><span class="brand-unit-track"><span class="brand-unit-text"></span></span></span>`;
   const clinicHref = resolveHref(CONFIG.CLINIC_URL);
   const clinicTargetAttr = /^https?:/i.test(CONFIG.CLINIC_URL) ? ' target="_blank" rel="noopener noreferrer"' : '';
   const openNow = isStoreOpenNow();
@@ -112,18 +107,11 @@ export function renderHeader(activePage = '') {
     <div class="announcement-bar">
       <div class="container announcement-inner">
         <div class="announcement-text">
-          <span class="store-status-pill ${openNow ? 'is-open' : 'is-closed'}" data-store-status>
-            <span class="status-dot" aria-hidden="true"></span>
-            ${openNow ? 'Open Now' : 'Closed Now'}
-          </span>
-          <span class="announcement-sep" aria-hidden="true">|</span>
-          <span>Free home delivery in Baruipur above ${formatINR(CONFIG.FREE_DELIVERY_THRESHOLD)}</span>
-          <span class="announcement-sep" aria-hidden="true">|</span>
+          <span class="announcement-sep" aria-hidden="true"></span>
           <span>${escapeHtml(isClinic ? CONFIG.CLINIC_TIMINGS : CONFIG.STORE_TIMINGS)}</span>
         </div>
         <div class="announcement-links">
-          <a href="${resolveHref('prescription.html')}">Upload Prescription</a>
-          <a href="${clinicHref}"${clinicTargetAttr}>${escapeHtml(CONFIG.CLINIC_NAME)}</a>
+          <a href="${resolveHref(isClinic ? 'index.html' : CONFIG.CLINIC_URL)}"${!isClinic ? clinicTargetAttr : ''}>${escapeHtml(isClinic ? CONFIG.BRAND_NAME : CONFIG.CLINIC_NAME)}</a>
         </div>
       </div>
     </div>
@@ -131,7 +119,7 @@ export function renderHeader(activePage = '') {
     <header class="site-header" role="banner">
       <div class="container header-main header-main--single">
         <a class="brand-link" href="${resolveHref(isClinic ? 'clinic.html' : 'index.html')}" aria-label="${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} Home">
-          <span class="brand-mark brand-mark--logo${usesContainLogo ? ' brand-mark--home' : ''}"><img src="${headerLogoSrc}" alt="${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} logo" /></span>
+          <span class="brand-mark brand-mark--logo brand-mark--home"><img src="${headerLogoSrc}" alt="${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} logo" /></span>
           <span class="brand-text">
             <span class="brand-name">${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)}</span>
             <span class="brand-sub">Baruipur · Kolkata-700144</span>
@@ -145,30 +133,7 @@ export function renderHeader(activePage = '') {
               <a class="nav-link ${activePage === 'home' ? 'is-active' : ''}" href="${resolveHref('index.html')}">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link ${activePage === 'shop' ? 'is-active' : ''}" href="${resolveHref('shop.html')}">Catalogue</a>
-            </li>
-            <li class="nav-item" id="categories-mega-item">
-              <button type="button" class="nav-link mega-trigger" id="categories-mega-btn" aria-label="Categories" aria-expanded="false" aria-controls="categories-mega-menu">
-                Categories
-                <span style="width:14px;height:14px;display:inline-flex;">${ICONS.chevronDown}</span>
-              </button>
-              <div class="mega-menu" id="categories-mega-menu" role="region" aria-label="Product categories">
-                <div class="mega-grid" id="mega-categories-grid">
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Medicine')}"><span>Medicine</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Ayurvedic')}"><span>Ayurvedic</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Baby%20Care')}"><span>Baby Care</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Cosmetics')}"><span>Cosmetics</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Food%20Items')}"><span>Food Items</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Personal%20Hygiene')}"><span>Personal Hygiene</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=OTC')}"><span>OTC</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Stationary%20Products')}"><span>Stationary Products</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Oral%20Care')}"><span>Oral Care</span></a>
-                  <a class="mega-link" href="${resolveHref('shop.html?category=Surgical%20Items')}"><span>Surgical Items</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link ${activePage === 'prescription' ? 'is-active' : ''}" href="${resolveHref('prescription.html')}">Upload Rx</a>
+              <a class="nav-link ${activePage === 'shop' || activePage === 'product' ? 'is-active' : ''}" href="${resolveHref('shop.html')}">Catalogue</a>
             </li>
             <li class="nav-item">
               <a class="nav-link nav-link-clinic ${activePage === 'clinic' ? 'is-active' : ''}" href="${clinicHref}"${clinicTargetAttr}>
@@ -367,60 +332,25 @@ export function renderFooter() {
   if (!target) return;
 
   const pageName = document.body?.dataset?.page || '';
-  const isHome = pageName === 'home';
   const isClinic = pageName === 'clinic';
-  const usesContainLogo = isHome || isClinic;
   const showcaseLogoSrc = resolveHref(
-    isClinic
-      ? 'images/pharmawala-polyclinic-logo.jpg'
-      : isHome
-        ? 'images/pharmawala-logo-home.jpg'
-        : 'images/pharmawala-logo.jpg'
+    isClinic ? 'images/pharmawala-polyclinic-logo.jpg' : 'images/pharmawala-logo-home.jpg'
   );
-  const footerLogoSrc = resolveHref(isHome ? 'images/pharmawala-logo-home.jpg' : 'images/pharmawala-logo.jpg');
+  const footerLogoSrc = resolveHref('images/pharmawala-logo-home.jpg');
+  const fbUrl = isClinic ? CONFIG.CLINIC_FACEBOOK_URL : CONFIG.FACEBOOK_URL;
+  const igUrl = isClinic ? CONFIG.CLINIC_INSTAGRAM_URL : CONFIG.INSTAGRAM_URL;
+  const ytUrl = isClinic ? CONFIG.CLINIC_YOUTUBE_URL : CONFIG.YOUTUBE_URL;
+  const showcaseTitle = isClinic ? 'Connect with Pharmawala PolyClinic' : 'Connect with Pharmawala Pharmacy';
   const clinicHref = resolveHref(CONFIG.CLINIC_URL);
   const clinicTargetAttr = /^https?:/i.test(CONFIG.CLINIC_URL) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
   target.innerHTML = `
     <footer class="site-footer" role="contentinfo">
       <div class="container">
-        <div class="footer-showcase">
-          <div class="footer-logo-card${usesContainLogo ? ' footer-logo-card--contain' : ''}">
-            <img src="${showcaseLogoSrc}" alt="${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} logo" />
-          </div>
-          <div class="footer-showcase-label">Order &amp; Connect with Pharmawala</div>
-          <div class="footer-store-badges">
-            <a class="footer-store-badge" href="${buildWhatsAppUrl(`Hello ${CONFIG.BRAND_NAME}, I would like to order medicines.`)}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.whatsapp}
-              <span class="footer-store-badge-text">
-                <span class="footer-store-badge-sub">Instant Order</span>
-                <span class="footer-store-badge-main">WhatsApp Store</span>
-              </span>
-            </a>
-            <a class="footer-store-badge footer-store-badge--rx" href="${resolveHref('prescription.html')}">
-              ${ICONS.upload}
-              <span class="footer-store-badge-text">
-                <span class="footer-store-badge-sub">Fast Pharmacist Check</span>
-                <span class="footer-store-badge-main">Upload Prescription</span>
-              </span>
-            </a>
-          </div>
-          <div class="footer-showcase-label">Find us on</div>
-          <div class="footer-social-row">
-            <a class="footer-social-circle" href="${buildWhatsAppUrl(`Hello ${CONFIG.BRAND_NAME}, I would like to enquire about medicines.`)}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">${ICONS.whatsapp}</a>
-            <a class="footer-social-circle" href="${buildTelUrl()}" aria-label="Call Pharmawala Pharmacy at ${CONFIG.PHONE_RAW}">${ICONS.phone}</a>
-            <a class="footer-social-circle" href="${buildMailtoUrl(CONFIG.PHARMACY_EMAIL)}" aria-label="Email ${CONFIG.PHARMACY_EMAIL}">${ICONS.info}</a>
-            <a class="footer-social-circle" href="${CONFIG.MAP_DIRECTIONS_URL}" target="_blank" rel="noopener noreferrer" aria-label="View store location on Google Maps">${ICONS.mapPin}</a>
-            <a class="footer-social-circle" href="${CONFIG.FACEBOOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="Follow ${escapeHtml(CONFIG.BRAND_NAME)} on Facebook">${ICONS.facebook}</a>
-            <a class="footer-social-circle" href="${CONFIG.YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to ${escapeHtml(CONFIG.BRAND_NAME)} on YouTube">${ICONS.youtube}</a>
-            <a class="footer-social-circle" href="${CONFIG.INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="Follow ${escapeHtml(CONFIG.BRAND_NAME)} on Instagram">${ICONS.instagram}</a>
-          </div>
-        </div>
-
         <div class="footer-grid">
           <div>
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-              <span class="brand-mark brand-mark--logo${isHome ? ' brand-mark--home-icon' : ''}" style="width:${isHome ? '42px' : '38px'};height:38px;"><img src="${footerLogoSrc}" alt="${escapeHtml(CONFIG.BRAND_NAME)} logo" /></span>
+              <span class="brand-mark brand-mark--logo brand-mark--home-icon" style="width:42px;height:38px;"><img src="${footerLogoSrc}" alt="${escapeHtml(CONFIG.BRAND_NAME)} logo" /></span>
               <span style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--ink-primary);">${escapeHtml(CONFIG.BRAND_NAME)}</span>
             </div>
             <p class="footer-brand-desc">
@@ -467,16 +397,28 @@ export function renderFooter() {
               <li><a href="${resolveHref('policies/delivery.html')}">Delivery Information</a></li>
               <li><a href="${CONFIG.MAP_DIRECTIONS_URL}" target="_blank" rel="noopener noreferrer">View Store on Google Maps</a></li>
             </ul>
-            <div class="footer-meta-block footer-compliance-block">
-              <div><strong>Drug Licence:</strong> ${escapeHtml(CONFIG.DRUG_LICENCE_NO)}</div>
-              <div><strong>Pharmacist:</strong> ${escapeHtml(CONFIG.PHARMACIST_REG)}</div>
-            </div>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Contact With Us</h2>
+            <ul class="footer-links">
+              <li><a href="${resolveHref('contact.html')}">Contact &amp; Directions</a></li>
+            </ul>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <div>&copy; ${new Date().getFullYear()} ${escapeHtml(CONFIG.BRAND_NAME)} (${escapeHtml(CONFIG.DOMAIN)}). All rights reserved.</div>
-          <div>Serving Uttar Khodarbazar, Baruipur &amp; South 24 Parganas, Kolkata-700144</div>
+        <div class="footer-showcase" style="margin-top: 20px;">
+          <div class="footer-logo-card footer-logo-card--contain">
+            <img src="${showcaseLogoSrc}" alt="${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} logo" />
+          </div>
+          <div class="footer-showcase-label">${showcaseTitle}</div>
+          <div class="footer-showcase-label">Find us on</div>
+          <div class="footer-social-row">
+            <a class="footer-social-circle" href="${fbUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow ${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} on Facebook">${ICONS.facebook}</a>
+            <a class="footer-social-circle" href="${igUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow ${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} on Instagram">${ICONS.instagram}</a>
+            <a class="footer-social-circle" href="${ytUrl}" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to ${escapeHtml(isClinic ? CONFIG.CLINIC_NAME : CONFIG.BRAND_NAME)} on YouTube">${ICONS.youtube}</a>
+            <a class="footer-social-circle" href="${CONFIG.MAP_DIRECTIONS_URL}" target="_blank" rel="noopener noreferrer" aria-label="View store location on Google Maps">${ICONS.mapPin}</a>
+          </div>
         </div>
       </div>
     </footer>
